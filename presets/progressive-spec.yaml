@@ -1,0 +1,40 @@
+schema: spec-driven
+context: |
+  Keep artifacts concise and target-state. Include only detail needed at each
+  artifact's level, and state each rule once in its owning artifact or capability;
+  reference it elsewhere. When direction changes, update the owner and genuinely
+  affected decisions or references, not unaffected artifacts for mechanical
+  consistency.
+  Omit drafting history, generic workflow mechanics, defensive-negation padding,
+  and static scenario-mapping tables. A complete MODIFIED delta is a temporary
+  update to the main spec, not a second authority.
+  Refer to other capabilities by logical identifier and requirement anchor
+  (capability-path#requirement-anchor), and to other OpenSpec changes by logical
+  identifier (change-name/path#heading), naming the repository when cross-repo.
+  Relative links may be used within a change.
+rules:
+  proposal:
+    - Keep the proposal limited to intent and scope; omit Impact. Affected code,
+      APIs, dependencies, and systems belong in design or tasks once defined.
+    - Record applicable assumptions, constraints, and exclusions, and reference
+      relevant tickets, documentation, or related specs and changes.
+  specs:
+    - Specify capability-owned observable behavior, including the context consumers
+      supply to delegated decisions and their responses.
+      Scenarios cover distinct cases without redundant permutations.
+  design:
+    - Anchor material architectural choices to existing seams and framework capabilities;
+      define responsibilities, interactions, and relevant domain/API/persistence
+      contracts or data/schema migrations, leaving internal signatures, helpers, and
+      code to implementation.
+    - Relate test tiers or fixtures to classes of guarantees, distinguishing real from
+      controlled dependencies and identifying when real infrastructure or companion
+      E2E coverage is needed; omit per-scenario catalogs and generic test conventions.
+  tasks:
+    - Make each dependency-ordered group a self-contained, passing checkpoint pairing
+      implementation with verification and required documentation.
+    - Anchor tasks to existing seams and reference applicable spec requirements and
+      design decisions; share references at group level when clear and do not invent
+      references to absent artifacts. Leave tactical names, helper structures, and
+      routine commands to implementation; call out non-default verification tiers or
+      entrypoints when needed.
