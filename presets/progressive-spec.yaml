@@ -12,8 +12,7 @@ context: |
   - design: how
   - tasks: completion and verification criteria
 
-  Omit drafting history, generic workflow mechanics, defensive boilerplate, and
-  static scenario-mapping tables.
+  Omit drafting history, generic workflow mechanics, and defensive boilerplate.
 
   Reference other capabilities as `capability-path#requirement-anchor` and other
   OpenSpec changes as `change-name/artifact-path#heading`, naming the repository
@@ -22,34 +21,38 @@ context: |
   change's artifacts, or a durable external identifier.
 rules:
   proposal:
-    - Keep the proposal to intent and scope; omit the `Impact` section. Affected
-      code, APIs, dependencies, and systems belong in `design` or `tasks`.
-    - Record assumptions, scope constraints, and plan-time exclusions of
+    - "Omit the `Impact` section: affected code, APIs, dependencies, and systems
+      belong in `design` or `tasks`."
+    - "Record assumptions, scope constraints, and plan-time exclusions of
       considered candidates, and reference relevant tickets, docs, specs, or
-      changes.
+      changes."
   specs:
-    - Specify capability-owned observable behavior. When behavior delegates a
-      decision, specify the inputs callers supply and the outputs returned.
-    - Cover distinct cases in scenarios without redundant permutations.
+    - "Specify capability-owned observable behavior. When behavior delegates a
+      decision, specify the inputs callers supply and the outputs returned."
+    - "Cover distinct cases in scenarios without redundant permutations."
   design:
-    - Record approach-shaping constraints, choices with considered alternatives,
-      and exclusions revealed while solutioning, each with its rationale. Revise
-      `proposal` only when the scope statement itself changes; do not restate
-      proposal intent, scope, or plan-time exclusions.
-    - Anchor material choices to existing seams and framework capabilities.
+    - "Record approach-shaping constraints and exclusions revealed while
+      solutioning, each with its rationale. Revise `proposal` only when the
+      scope statement itself changes."
+    - "Anchor material choices to existing seams and framework capabilities.
       Define responsibilities, interactions, and relevant domain, API, or
       persistence contracts and migrations; leave internal signatures, helpers,
-      and code to implementation.
-    - Map test tiers and fixtures to the guarantees they verify, distinguishing
-      real from controlled dependencies and noting where real infrastructure or
-      companion E2E coverage is needed. Omit per-scenario catalogs and generic
-      test conventions.
+      and code to implementation."
+    - "Name the guarantees the change cannot verify on its own, and what it
+      takes to observe them — host application, live service, real dependency,
+      companion suite, manual check. Omit per-scenario catalogs and generic
+      test conventions."
   tasks:
-    - Order task groups by dependency so each group is a self-contained, passing
-      checkpoint pairing implementation with verification and required docs.
-    - Anchor tasks to existing seams and reference applicable spec requirements
-      and design decisions (shared at group level when clear). Do not invent
-      references to absent artifacts.
-    - Leave tactical names, helper structures, and routine commands to
-      implementation; call out non-default verification tiers or entrypoints
-      when needed.
+    - "A task is work specific to this change. OpenSpec's workflow actions —
+      validation, archive — are external to it and never tasks."
+    - "State the condition that holds when the task is done, not the steps to
+      reach it. Leave tactical names, helper structures, and routine project
+      commands to implementation."
+    - "Cite the source of truth the task works against — spec requirement or
+      scenario, design decision or risk, delivered artifact — anchored to an
+      existing seam. Share one at group level when it governs several."
+    - "Make verification checkable from the change alone — its artifacts and
+      its implementation. Where design placed a guarantee outside that reach,
+      name what it takes rather than substituting a weaker check."
+    - "Each group completes its own scope, leaving no unfinished work for the
+      next group."
