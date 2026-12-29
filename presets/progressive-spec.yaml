@@ -1,40 +1,52 @@
 schema: spec-driven
 context: |
-  Keep artifacts concise and target-state. Include only detail needed at each
-  artifact's level, and state each rule once in its owning artifact or capability;
-  reference it elsewhere. When direction changes, update the owner and genuinely
-  affected decisions or references, not unaffected artifacts for mechanical
-  consistency.
-  Omit drafting history, generic workflow mechanics, defensive-negation padding,
-  and static scenario-mapping tables. A complete MODIFIED delta is a temporary
-  update to the main spec, not a second authority.
-  Refer to other capabilities by logical identifier and requirement anchor
-  (capability-path#requirement-anchor), and to other OpenSpec changes by logical
-  identifier (change-name/path#heading), naming the repository when cross-repo.
-  Relative links may be used within a change.
+  Artifacts deepen progressively; revising earlier artifacts in place as
+  solutioning advances is expected, not churn. When new evidence contradicts an
+  earlier artifact, update that owner and only the genuinely affected decisions
+  or references — leave unaffected artifacts alone.
+
+  Keep artifacts concise and target-state. State each fact once in its owner and
+  reference it elsewhere:
+  - proposal: why and scope-level what
+  - specs: durable observable behavior
+  - design: how
+  - tasks: completion and verification criteria
+
+  Omit drafting history, generic workflow mechanics, defensive boilerplate, and
+  static scenario-mapping tables.
+
+  Reference other capabilities as `capability-path#requirement-anchor` and other
+  OpenSpec changes as `change-name/artifact-path#heading`, naming the repository
+  when cross-repo. Relative links may be used within a change.
 rules:
   proposal:
-    - Keep the proposal limited to intent and scope; omit Impact. Affected code,
-      APIs, dependencies, and systems belong in design or tasks once defined.
-    - Record applicable assumptions, constraints, and exclusions, and reference
-      relevant tickets, documentation, or related specs and changes.
+    - Keep the proposal to intent and scope; omit the `Impact` section. Affected
+      code, APIs, dependencies, and systems belong in `design` or `tasks`.
+    - Record assumptions, scope constraints, and plan-time exclusions, and
+      reference relevant tickets, docs, specs, or changes.
   specs:
-    - Specify capability-owned observable behavior, including the context consumers
-      supply to delegated decisions and their responses.
-      Scenarios cover distinct cases without redundant permutations.
+    - Specify capability-owned observable behavior. When behavior delegates a
+      decision, specify the inputs callers supply and the outputs returned.
+    - Cover distinct cases in scenarios without redundant permutations.
   design:
-    - Anchor material architectural choices to existing seams and framework capabilities;
-      define responsibilities, interactions, and relevant domain/API/persistence
-      contracts or data/schema migrations, leaving internal signatures, helpers, and
-      code to implementation.
-    - Relate test tiers or fixtures to classes of guarantees, distinguishing real from
-      controlled dependencies and identifying when real infrastructure or companion
-      E2E coverage is needed; omit per-scenario catalogs and generic test conventions.
+    - Record approach-shaping constraints, choices with considered alternatives,
+      and exclusions revealed while solutioning, each with its rationale. Revise
+      `proposal` only when the scope statement itself changes; do not restate
+      proposal intent, scope, or plan-time exclusions.
+    - Anchor material choices to existing seams and framework capabilities.
+      Define responsibilities, interactions, and relevant domain, API, or
+      persistence contracts and migrations; leave internal signatures, helpers,
+      and code to implementation.
+    - Map test tiers and fixtures to the guarantees they verify, distinguishing
+      real from controlled dependencies and noting where real infrastructure or
+      companion E2E coverage is needed. Omit per-scenario catalogs and generic
+      test conventions.
   tasks:
-    - Make each dependency-ordered group a self-contained, passing checkpoint pairing
-      implementation with verification and required documentation.
-    - Anchor tasks to existing seams and reference applicable spec requirements and
-      design decisions; share references at group level when clear and do not invent
-      references to absent artifacts. Leave tactical names, helper structures, and
-      routine commands to implementation; call out non-default verification tiers or
-      entrypoints when needed.
+    - Order task groups by dependency so each group is a self-contained, passing
+      checkpoint pairing implementation with verification and required docs.
+    - Anchor tasks to existing seams and reference applicable spec requirements
+      and design decisions (shared at group level when clear). Do not invent
+      references to absent artifacts.
+    - Leave tactical names, helper structures, and routine commands to
+      implementation; call out non-default verification tiers or entrypoints
+      when needed.
