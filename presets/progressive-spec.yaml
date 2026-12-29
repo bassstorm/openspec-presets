@@ -17,13 +17,16 @@ context: |
 
   Reference other capabilities as `capability-path#requirement-anchor` and other
   OpenSpec changes as `change-name/artifact-path#heading`, naming the repository
-  when cross-repo. Relative links may be used within a change.
+  when cross-repo. Relative links may be used within a change. Every reference
+  must name something that is or will be part of the committed project, this
+  change's artifacts, or a durable external identifier.
 rules:
   proposal:
     - Keep the proposal to intent and scope; omit the `Impact` section. Affected
       code, APIs, dependencies, and systems belong in `design` or `tasks`.
-    - Record assumptions, scope constraints, and plan-time exclusions, and
-      reference relevant tickets, docs, specs, or changes.
+    - Record assumptions, scope constraints, and plan-time exclusions of
+      considered candidates, and reference relevant tickets, docs, specs, or
+      changes.
   specs:
     - Specify capability-owned observable behavior. When behavior delegates a
       decision, specify the inputs callers supply and the outputs returned.
